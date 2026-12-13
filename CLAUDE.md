@@ -24,7 +24,7 @@ There is no test suite configured; `npm run build` is the main correctness check
 
 ## Architecture
 
-Next.js 16 **App Router**, React 19, JavaScript (no TypeScript). Path alias `@/*` → `src/*` (see `jsconfig.json`). `next.config.mjs` is empty (defaults).
+Next.js 16 **App Router**, React 19, JavaScript (no TypeScript). Path alias `@/*` → `src/*` (see `jsconfig.json`). `next.config.mjs` only defines `redirects()`: `/invite` → the Discord OAuth invite (307, kept temporary so the target can change without browser caching).
 
 ### Layout, SEO & Theming
 
@@ -56,7 +56,8 @@ The site has no data source for bot features; everything is hardcoded and must b
 - Command reference: `commands` array in `src/app/commands/page.js`
 - Homepage feature rows: `ROW_FEATURES` in `src/components/FeaturesGrid.jsx` (mockup screenshots are statically imported from `public/images/` so `next/image` can use `placeholder="blur"`; each row has a `focal` object-position to crop to the bot embed)
 - Features carousel: `src/components/FeatureCube.jsx`
-- The bot's Discord client ID (`1197268536918278236`) is hardcoded in the invite links in `Hero.jsx`, `Navbar.jsx`, and `FeaturesGrid.jsx`, and in the top.gg vote link in `Hero.jsx`.
+- The bot's Discord client ID (`1197268536918278236`) is hardcoded in the invite links in `Hero.jsx`, `Navbar.jsx`, and `FeaturesGrid.jsx`, the top.gg vote link in `Hero.jsx`, and the `/invite` redirect in `next.config.mjs`.
+- Command names like `/leaderboard` appear as bare strings in the RSC payload, and Googlebot crawls them as relative URLs, so Search Console may list them as "Not found (404)". That's expected and harmless; don't add routes or robots.txt rules for them. `/invite` is the exception, served by the redirect above.
 
 ### Component conventions
 

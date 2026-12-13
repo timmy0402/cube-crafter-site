@@ -17,7 +17,7 @@ const Contact = () => {
                 <h1 className="contact-title">Get in Touch</h1>
                 <p className="contact-subtitle">
                     Have questions, suggestions, or found a bug? 
-                    We'd love to hear from you.
+                    We&apos;d love to hear from you.
                 </p>
 
                 <div className="contact-methods">

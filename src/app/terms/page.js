@@ -13,7 +13,7 @@ const Terms = () => {
         <h1 className="header">Terms of Service for Cube Crafter</h1>
 
         <h2>1. Acceptance of Terms</h2>
-        <p>By using Cube Crafter (the "Bot"), you agree to comply with and be bound by these Terms of Service ("Terms"). If you do not agree to these Terms, please do not use the Bot.</p>
+        <p>By using Cube Crafter (the &quot;Bot&quot;), you agree to comply with and be bound by these Terms of Service (&quot;Terms&quot;). If you do not agree to these Terms, please do not use the Bot.</p>
 
         <h2>2. Description of Service</h2>
         <p>Cube Crafter provides various features and services within the Discord platform, including but not limited to timers and tracking solve times.</p>
@@ -39,7 +39,7 @@ const Terms = () => {
         <p>We reserve the right to terminate or suspend your access to the Bot at our sole discretion, without notice, for conduct that we believe violates these Terms or is harmful to other users of the Bot, us, or third parties, or for any other reason.</p>
 
         <h2>7. Disclaimer of Warranties</h2>
-        <p>The Bot is provided on an "as is" and "as available" basis. We make no warranties, express or implied, regarding the Bot, including but not limited to its availability, reliability, or suitability for any particular purpose.</p>
+        <p>The Bot is provided on an &quot;as is&quot; and &quot;as available&quot; basis. We make no warranties, express or implied, regarding the Bot, including but not limited to its availability, reliability, or suitability for any particular purpose.</p>
 
         <h2>8. Limitation of Liability</h2>
         <p>To the fullest extent permitted by law, we shall not be liable for any indirect, incidental, special, consequential, or punitive damages, or any loss of profits or revenues, whether incurred directly or indirectly, or any loss of data, use, goodwill, or other intangible losses, resulting from (i) your use or inability to use the Bot; (ii) any unauthorized access to or use of our servers and/or any personal information stored therein; (iii) any interruption or cessation of transmission to or from the Bot; (iv) any bugs, viruses, trojan horses, or the like that may be transmitted to or through the Bot by any third party; or (v) any errors or omissions in any content or for any loss or damage incurred as a result of the use of any content posted, emailed, transmitted, or otherwise made available through the Bot.</p>

@@ -11,6 +11,11 @@ export function ThemeProvider({ children }) {
   const [theme, setTheme] = useState('light');
   const [mounted, setMounted] = useState(false);
 
+  // Setting state in this effect is intentional: localStorage and matchMedia only
+  // exist in the browser, so the saved theme can't be read during SSR. Reading it
+  // after mount keeps the first client render identical to the server HTML
+  // (no hydration mismatch). Runs once, so the extra render is negligible.
+  /* eslint-disable react-hooks/set-state-in-effect */
   useEffect(() => {
     const savedTheme = localStorage.getItem('theme');
     const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
@@ -22,6 +27,7 @@ export function ThemeProvider({ children }) {
     }
     setMounted(true);
   }, []);
+  /* eslint-enable react-hooks/set-state-in-effect */
 
   useEffect(() => {
     if (!mounted) return;

@@ -19,11 +19,6 @@ import stopwatchMockUp from '../../public/images/stopwatch_mockup.webp'
 
 const FeatureCube = () => {
   const [rotationY, setRotationY] = useState(0);
-  const numFaces = 5;
-  const angle = 360 / numFaces;
-
-  const rotateLeft = () => setRotationY(prev => prev + angle);
-  const rotateRight = () => setRotationY(prev => prev - angle);
 
   const faces = [
     {
@@ -70,10 +65,20 @@ const FeatureCube = () => {
     }
   ];
 
+  // Derived from the list, so adding or removing a face can't make two overlap.
+  const numFaces = faces.length;
+  const angle = 360 / numFaces;
+  // Distance from the center to each face, as a multiple of the face width.
+  // Rounded so the server and the browser render the same string.
+  const apothemRatio = (1 / (2 * Math.tan(Math.PI / numFaces))).toFixed(4);
+
+  const rotateLeft = () => setRotationY(prev => prev + angle);
+  const rotateRight = () => setRotationY(prev => prev - angle);
+
   return (
     <div>
       <div className="scene">
-        <div className="cube" style={{ transform: `rotateY(${rotationY}deg)` }}>
+        <div className="cube" style={{ '--apothem-ratio': apothemRatio, transform: `translateZ(calc(var(--apothem) * -1)) rotateY(${rotationY}deg)` }}>
           {faces.map((face, index) => (
             <div 
               key={index} 

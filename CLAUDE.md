@@ -54,7 +54,8 @@ Only one route: `src/app/api/stats/route.js` (Discord guild count via `GET https
 The site has no data source for bot features; everything is hardcoded and must be updated by hand when `rubik-bot` changes:
 
 - Command reference: `commands` array in `src/app/commands/page.js`
-- Homepage feature rows: `ROW_FEATURES` in `src/components/FeaturesGrid.jsx` (mockup screenshots are statically imported from `public/images/` so `next/image` can use `placeholder="blur"`; each row has a `focal` object-position to crop to the bot embed)
+- Homepage feature rows: `ROW_FEATURES` in `src/components/FeaturesGrid.jsx`
+- Sample bot replies (homepage rows and features carousel): `src/components/DiscordReplies.jsx`. Wording, colors and buttons copy `app/endpoints/embed` and `app/endpoints/component/timer.go` in `cube-crafter-golang`. The scramble and its sticker letters must match, and so must the solves and their Ao5/Ao12
 - Features carousel: `src/components/FeatureCube.jsx`
 - The bot's Discord client ID (`1197268536918278236`) is hardcoded in the invite links in `Hero.jsx`, `Navbar.jsx`, and `FeaturesGrid.jsx`, the top.gg vote link in `Hero.jsx`, and the `/invite` redirect in `next.config.mjs`.
 - Command names like `/leaderboard` appear as bare strings in the RSC payload, and Googlebot crawls them as relative URLs, so Search Console may list them as "Not found (404)". That's expected and harmless; don't add routes or robots.txt rules for them. `/invite` is the exception, served by the redirect above.

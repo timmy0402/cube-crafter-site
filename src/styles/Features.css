@@ -144,6 +144,23 @@
   line-height: 1.7;
 }
 
+.policy h3 {
+  margin-top: 20px;
+  margin-bottom: 10px;
+  font-size: 1.15rem;
+}
+
+.policy li {
+  margin-bottom: 8px;
+  line-height: 1.7;
+}
+
+.policy a {
+  color: var(--primary-color);
+  text-decoration: underline;
+  overflow-wrap: anywhere;
+}
+
 
 /* Responsive Adjustments */
 @media (max-width: 768px) {

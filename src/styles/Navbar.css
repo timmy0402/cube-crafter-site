@@ -77,16 +77,18 @@
     color: var(--primary-hover);
 }
 
-.invite-btn {
+/* Scoped to .nav-right so this padding wins over ".nav-right a" */
+.nav-right .invite-btn {
     background-color: var(--btn-bg);
     color: var(--btn-text) !important;
     padding: 8px 16px;
+    white-space: nowrap;
     border-radius: 4px;
     font-weight: 600;
     transition: background-color 0.3s ease;
 }
 
-.invite-btn:hover {
+.nav-right .invite-btn:hover {
     background-color: var(--primary-hover);
 }
 
@@ -99,6 +101,17 @@
 }
 
 /* Responsive Design */
+/* Small tablets: the full menu only just fits, so tighten the spacing */
+@media (min-width: 769px) and (max-width: 1023px) {
+    .navbar {
+        padding: 15px 20px;
+    }
+
+    .nav-right {
+        gap: 12px;
+    }
+}
+
 @media (max-width: 768px) {
     .navbar {
         flex-direction: column;

@@ -11,7 +11,7 @@
 
 .cube {
   --cube-size: min(500px, 90vw);
-  --apothem: calc(var(--cube-size) * 0.688);
+  --apothem: calc(var(--cube-size) * var(--apothem-ratio)); /* ratio set in FeatureCube.jsx */
   width: var(--cube-size);
   height: var(--cube-size);
   position: relative;

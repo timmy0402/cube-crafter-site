@@ -1,0 +1,174 @@
+/* Sample bot replies (DiscordReplies.jsx). Colors are the --discord-* variables
+   in globals.css. */
+.dr-reply {
+    display: flex;
+    gap: 14px;
+    width: 100%;
+    max-width: 460px;
+    color: var(--discord-text);
+    font-size: 0.875rem;
+    line-height: 1.4;
+    text-align: left;
+}
+
+.dr-avatar {
+    flex: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.dr-body {
+    flex: 1;
+    min-width: 0;
+}
+
+.dr-used {
+    margin-bottom: 2px;
+    font-size: 0.8rem;
+    color: var(--discord-muted);
+}
+
+.dr-command {
+    padding: 1px 4px;
+    border-radius: 4px;
+    background: var(--discord-command-bg);
+    color: var(--discord-command-text);
+    font-weight: 500;
+}
+
+.dr-author {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 6px;
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.dr-app {
+    padding: 1px 5px;
+    border-radius: 4px;
+    background: var(--discord-blurple);
+    color: #ffffff;
+    font-size: 0.65rem;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.dr-embed {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 12px 16px 16px 14px;
+    border-left: 4px solid var(--discord-accent, var(--discord-blurple));
+    border-radius: 4px;
+    background: var(--discord-embed-bg);
+}
+
+/* The bot's embed colors (app/endpoints/embed/embed.go). */
+.dr-embed[data-color='azure'] { --discord-accent: #0099ff; }
+.dr-embed[data-color='blue'] { --discord-accent: #3498db; }
+.dr-embed[data-color='orange'] { --discord-accent: #e67e22; }
+
+.dr-title {
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.dr-text {
+    overflow-wrap: anywhere;
+}
+
+.dr-fields {
+    display: flex;
+    gap: 16px;
+    font-variant-numeric: tabular-nums;
+}
+
+.dr-field {
+    flex: 1 1 auto;
+    min-width: 0;
+    white-space: nowrap;
+}
+
+.dr-field-name {
+    margin-bottom: 2px;
+    font-weight: 600;
+}
+
+/* The bot sends the cube as a picture on white, in both Discord themes. */
+.dr-net {
+    display: block;
+    width: 100%;
+    max-width: 320px;
+    padding: 8px;
+    border-radius: 4px;
+    background: #ffffff;
+}
+
+.dr-net-frame { fill: var(--sticker-frame); }
+.dr-net-sticker[data-color='w'] { fill: var(--sticker-w); }
+.dr-net-sticker[data-color='y'] { fill: var(--sticker-y); }
+.dr-net-sticker[data-color='r'] { fill: var(--sticker-r); }
+.dr-net-sticker[data-color='o'] { fill: var(--sticker-o); }
+.dr-net-sticker[data-color='g'] { fill: var(--sticker-g); }
+.dr-net-sticker[data-color='b'] { fill: var(--sticker-b); }
+
+.dr-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.dr-button {
+    padding: 6px 16px;
+    border-radius: 8px;
+    color: #ffffff;
+    font-weight: 500;
+}
+
+.dr-button[data-style='success'] { background: var(--discord-success); }
+.dr-button[data-style='secondary'] { background: var(--discord-secondary); }
+.dr-button[data-style='danger'] { background: var(--discord-danger); }
+
+@media (max-width: 480px) {
+    .dr-reply {
+        gap: 10px;
+        font-size: 0.8125rem;
+    }
+
+    .dr-avatar {
+        width: 32px;
+        height: 32px;
+    }
+
+    .dr-embed {
+        padding: 10px 12px 12px 10px;
+    }
+
+    .dr-fields {
+        gap: 12px;
+    }
+
+    .dr-button {
+        padding: 6px 12px;
+    }
+}
+
+@media (max-width: 360px) {
+    .dr-reply {
+        gap: 8px;
+    }
+
+    .dr-avatar {
+        width: 24px;
+        height: 24px;
+    }
+
+    .dr-fields {
+        gap: 8px;
+    }
+}

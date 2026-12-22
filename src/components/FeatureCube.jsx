@@ -9,13 +9,10 @@ import TimerIcon from './icons/TimerIcon';
 import CommunityIcon from './icons/CommunityIcon';
 import ArrowLeft from './icons/ArrowLeft';
 import ArrowRight from './icons/ArrowRight';
+import { ScrambleReply, TimeReply, StopwatchReply, LeaderboardReply } from './DiscordReplies';
 
 // Static imports
 import rubikImg from '../../public/images/rubik.webp';
-import scrambleMockup from '../../public/images/scramble_mockup.webp';
-import timeMockup from '../../public/images/time_mockup.webp';
-import dailyMockup from '../../public/images/daily_mockup.webp'
-import stopwatchMockUp from '../../public/images/stopwatch_mockup.webp'
 
 const FeatureCube = () => {
   const [rotationY, setRotationY] = useState(0);
@@ -31,28 +28,28 @@ const FeatureCube = () => {
     {
       title: "Image Generation",
       desc: "Visualize every face of your cube with detailed generated images.",
-      img: scrambleMockup,
+      reply: <ScrambleReply />,
       icon: <ImageIcon width={24} height={24} />,
       type: "standard"
     },
     {
       title: "Daily Competitions",
       desc: "Compete daily with a global scramble and climb the server leaderboard.",
-      img: dailyMockup,
+      reply: <LeaderboardReply />,
       icon: <LeaderboardIcon width={24} height={24} />,
       type: "standard"
     },
     {
       title: "Advanced Timer",
       desc: "Measure solving time per puzzle and auto-log to your database.",
-      img: stopwatchMockUp,
+      reply: <StopwatchReply />,
       icon: <TimerIcon width={24} height={24} />,
       type: "standard"
     },
     {
       title: "Keep track of your time",
       desc: "Keep track of your improvement throughout with unlimited entry.",
-      img: timeMockup,
+      reply: <TimeReply />,
       icon: <TimerIcon width={24} height={24} />,
       type: "standard"
     },
@@ -82,7 +79,7 @@ const FeatureCube = () => {
           {faces.map((face, index) => (
             <div 
               key={index} 
-              className="cube__face" 
+              className={face.reply ? "cube__face cube__face--reply" : "cube__face"}
               style={{ transform: `rotateY(${index * angle}deg) translateZ(var(--apothem))` }}
             >
               {face.type === "invite" ? (
@@ -102,9 +99,13 @@ const FeatureCube = () => {
                 </div>
               ) : (
                 <>
-                  <div className="face-image-bg">
-                    <Image src={face.img} alt={face.title} fill placeholder="blur" priority={index === 0}/>
-                  </div>
+                  {face.reply ? (
+                    <div className="face-reply">{face.reply}</div>
+                  ) : (
+                    <div className="face-image-bg">
+                      <Image src={face.img} alt={face.title} fill placeholder="blur" priority={index === 0}/>
+                    </div>
+                  )}
                   <div className="face-overlay">
                     <div className="face-header">
                       <div className="face-icon-small">{face.icon}</div>

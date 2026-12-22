@@ -1,12 +1,12 @@
 import React from "react";
-import Image from "next/image";
 import Link from "next/link";
+import {
+    ScrambleReply,
+    TimeReply,
+    StopwatchReply,
+    LeaderboardReply,
+} from "./DiscordReplies";
 import "../styles/FeaturesGrid.css";
-
-import scrambleMockup from "../../public/images/scramble_mockup.webp";
-import stopwatchMockup from "../../public/images/stopwatch_mockup.webp";
-import dailyMockup from "../../public/images/daily_mockup.webp";
-import timeMockup from "../../public/images/time_mockup.webp";
 
 // 9-cell sticker patterns — 'Y' is yellow last-layer; '-' is any non-yellow
 // side color (rendered as a muted neutral so the recognizable yellow shape
@@ -38,60 +38,43 @@ const DualAlgPreview = () => (
     </div>
 );
 
-// Per-image focal point — original screenshots are full Discord-window
-// mockups; the actual bot embed sits center-left on most. object-position
-// shifts the cover-crop so the embed (not the empty sidebar chrome) lands in
-// the visible area at the row's half-canvas width.
+// Each row shows a sample of the bot's real reply next to its description.
 const ROW_FEATURES = [
     {
         id: "scramble",
         tag: "/scramble",
         title: "Official WCA scrambles",
         desc: "Generate scrambles for 2×2 through 7×7, plus Pyraminx, Megaminx, Skewb and Square-1 — every face rendered inline so the cube state is right there in chat.",
-        img: scrambleMockup,
-        focal: "42% 62%",
+        reply: <ScrambleReply />,
     },
     {
         id: "time",
         tag: "/time",
         title: "Keep track of your times",
-        desc: "Log every solve to your personal record. Pull up your latest 10, 50, or 100 times whenever you want, right inside Discord — no spreadsheet required.",
-        img: timeMockup,
-        focal: "32% 50%",
+        desc: "Log every solve to your personal record. Pull up your 15 latest solves with your current Ao5 and Ao12, right inside Discord — no spreadsheet required.",
+        reply: <TimeReply />,
     },
     {
         id: "stopwatch",
         tag: "/stopwatch",
         title: "Built-in stopwatch",
         desc: "Start, stop, +2, DNF, save or delete — every action a button. Each confirmed solve auto-logs to your timer history with no extra commands.",
-        img: stopwatchMockup,
-        focal: "30% 50%",
+        reply: <StopwatchReply />,
     },
     {
         id: "daily",
         tag: "/leaderboard",
         title: "Daily competitions",
         desc: "A server-wide daily scramble. Everyone solves the same cube, climbs the same leaderboard. Compete with your community without leaving the chat.",
-        img: dailyMockup,
-        focal: "32% 50%",
+        reply: <LeaderboardReply />,
     },
 ];
 
 const FeatureRow = ({ feature, flip }) => (
     <article className="fg-row" data-flip={flip ? "true" : undefined}>
-        <div
-            className="fg-row-media"
-            style={{ "--focal": feature.focal }}
-        >
+        <div className="fg-row-media">
             <div className="fg-row-glow" aria-hidden="true" />
-            <div className="fg-row-frame">
-                <Image
-                    src={feature.img}
-                    alt={feature.title}
-                    placeholder="blur"
-                    sizes="(max-width: 960px) 100vw, 560px"
-                />
-            </div>
+            <div className="fg-row-frame">{feature.reply}</div>
         </div>
         <div className="fg-row-content">
             <span className="fg-tag">{feature.tag}</span>

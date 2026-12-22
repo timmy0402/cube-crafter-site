@@ -7,7 +7,7 @@ import "../styles/DiscordReplies.css";
 // (app/endpoints/embed and app/endpoints/component/timer.go in
 // cube-crafter-golang). Update them here when they change there.
 
-const SAMPLE_USER = "mira";
+const SAMPLE_USER = "S1lightly";
 
 // The cube after SCRAMBLE, one letter per sticker, each face read left to right
 // and top to bottom. Change the two together, or the picture will be wrong.

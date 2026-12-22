@@ -87,7 +87,7 @@
 }
 
 .invite-btn:hover {
-    background-color: var(--btn-hover);
+    background-color: var(--primary-hover);
 }
 
 .mobile-only-theme-toggle {

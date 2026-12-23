@@ -33,6 +33,10 @@
   --sticker-w: #ffffff;
   --sticker-frame: #1a1830;
 
+  /* Behind the API's scramble pictures: they have black lines and no background,
+     so this stays light in dark mode. */
+  --scramble-image-bg: #f0f4ff;
+
   /* Discord's own look — used by the sample bot replies. */
   --discord-chat-bg: #ffffff;
   --discord-embed-bg: #f2f3f5;

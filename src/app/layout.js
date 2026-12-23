@@ -29,7 +29,7 @@ export const metadata = {
   openGraph: {
     title: "Cube Crafter - The Ultimate Speedcubing Discord Bot",
     description: "Generate scrambles, time your solves, and track your progress directly in Discord.",
-    url: 'https://cubecrafter.app',
+    url: './',
     siteName: 'Cube Crafter',
     locale: 'en_US',
     type: 'website',
@@ -38,8 +38,10 @@ export const metadata = {
     index: true,
     follow: true,
   },
+  // './' is each page's own address. Pages inherit this, so a fixed URL here
+  // would tell Google that every page is a copy of that one.
   alternates: {
-    canonical: 'https://cubecrafter.app',
+    canonical: './',
   },
   verification: {
     google: 'google26571947d0b2bcc9',

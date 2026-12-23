@@ -101,8 +101,10 @@
 }
 
 /* Responsive Design */
-/* Small tablets: the full menu only just fits, so tighten the spacing */
-@media (min-width: 769px) and (max-width: 1023px) {
+/* Small tablets: the full menu only just fits, so tighten the spacing.
+   It needs about 930px like this and 1030px with the normal spacing: measure
+   again when adding a link. */
+@media (min-width: 960px) and (max-width: 1099px) {
     .navbar {
         padding: 15px 20px;
     }
@@ -112,7 +114,7 @@
     }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 959px) {
     .navbar {
         flex-direction: column;
         align-items: flex-start;

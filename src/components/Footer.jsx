@@ -18,6 +18,9 @@ const Footer = () => {
                 <p>Cube Crafter</p>
                 <ul>
                     <li>
+                        <Link href="/scramble-api">Scramble API</Link>
+                    </li>
+                    <li>
                         <Link href="/terms" aria-label="Terms">
                             Terms of Service
                         </Link>

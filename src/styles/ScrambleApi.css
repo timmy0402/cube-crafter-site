@@ -1,0 +1,348 @@
+/* ScrambleApi.css: the /scramble-api page and its demo */
+.sa-container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 60px 20px;
+    color: var(--text-main);
+    line-height: 1.7;
+}
+
+.sa-header {
+    text-align: center;
+    margin-bottom: 32px;
+}
+
+.sa-title {
+    font-size: 3rem;
+    font-weight: 800;
+    line-height: 1.15;
+    margin-bottom: 16px;
+    color: var(--primary-color);
+}
+
+.sa-subtitle {
+    font-size: 1.15rem;
+    color: var(--text-muted);
+    max-width: 640px;
+    margin: 0 auto 24px;
+}
+
+.sa-base {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 4px 12px;
+    padding: 10px 18px;
+    border-radius: 8px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+}
+
+.sa-base-label {
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--text-muted);
+}
+
+.sa-toc {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 48px;
+}
+
+.sa-toc a {
+    padding: 4px 14px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    background: var(--secondary-color);
+    color: var(--primary-color);
+}
+
+.sa-toc a:hover {
+    color: var(--primary-hover);
+}
+
+.sa-section {
+    margin-bottom: 56px;
+    /* Keeps the heading clear of the sticky navbar after a jump. */
+    scroll-margin-top: 130px;
+}
+
+.sa-section h2 {
+    font-size: 1.8rem;
+    font-weight: 800;
+    margin-bottom: 14px;
+    color: var(--primary-color);
+}
+
+.sa-section h3 {
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin: 20px 0 10px;
+}
+
+.sa-section p {
+    margin-bottom: 14px;
+}
+
+.sa-section ul {
+    padding-left: 22px;
+}
+
+.sa-section li {
+    margin-bottom: 8px;
+}
+
+.sa-section li a,
+.sa-section p a {
+    color: var(--primary-color);
+    text-decoration: underline;
+}
+
+.sa-container code {
+    font-family: var(--font-geist-mono), monospace;
+    font-size: 0.92em;
+    overflow-wrap: anywhere;
+}
+
+.sa-code {
+    margin-bottom: 18px;
+    padding: 16px 18px;
+    border-radius: 8px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    font-size: 0.92rem;
+    line-height: 1.6;
+    overflow-x: auto;
+}
+
+.sa-container .sa-code code {
+    overflow-wrap: normal;
+}
+
+/* Code and its copy button share one box; only the code scrolls. */
+.sa-copyable {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 18px;
+    border-radius: 8px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+}
+
+.sa-copyable .sa-code {
+    flex: 1;
+    min-width: 0;
+    margin-bottom: 0;
+    background: none;
+    border: none;
+}
+
+.sa-copy {
+    flex-shrink: 0;
+    /* Wide enough for "Copied", so the box doesn't move when the text changes. */
+    min-width: 76px;
+    margin: 10px;
+    padding: 6px 12px;
+    border: none;
+    border-radius: 6px;
+    background: var(--secondary-color);
+    color: var(--primary-color);
+    font: inherit;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.sa-copy:hover {
+    color: var(--primary-hover);
+}
+
+/* Endpoints */
+.sa-endpoint {
+    margin-bottom: 24px;
+    padding: 24px;
+    border-radius: 16px;
+    background: var(--bg-card);
+    box-shadow: 0 10px 30px var(--shadow-color);
+}
+
+.sa-section .sa-endpoint-title {
+    margin-top: 0;
+}
+
+.sa-endpoint .sa-copyable {
+    margin-bottom: 0;
+    background: var(--bg-main);
+}
+
+.sa-path {
+    margin-bottom: 12px;
+}
+
+.sa-method {
+    display: inline-block;
+    padding: 1px 8px;
+    border-radius: 4px;
+    font-family: var(--font-geist-mono), monospace;
+    font-size: 0.8rem;
+    font-weight: 700;
+    background: var(--secondary-color);
+    color: var(--primary-color);
+}
+
+.sa-params {
+    margin-bottom: 16px;
+}
+
+.sa-param {
+    display: grid;
+    grid-template-columns: 180px minmax(0, 1fr);
+    gap: 4px 16px;
+    padding: 8px 0;
+    border-top: 1px solid var(--border-color);
+}
+
+.sa-param dt {
+    font-weight: 700;
+}
+
+.sa-param-note {
+    font-size: 0.85rem;
+    font-weight: 400;
+    color: var(--text-muted);
+}
+
+/* Tables */
+.sa-table {
+    width: 100%;
+    margin-bottom: 20px;
+    border-collapse: collapse;
+    background: var(--bg-card);
+}
+
+.sa-table th,
+.sa-table td {
+    padding: 9px 14px;
+    text-align: left;
+    vertical-align: top;
+    border: 1px solid var(--border-color);
+}
+
+/* Demo */
+.sa-demo {
+    padding: 24px;
+    border-radius: 16px;
+    background: var(--bg-card);
+    box-shadow: 0 10px 30px var(--shadow-color);
+}
+
+.sa-demo-form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.sa-demo-form label {
+    font-weight: 700;
+}
+
+.sa-demo-form select {
+    padding: 9px 12px;
+    border-radius: 6px;
+    border: 1px solid var(--text-muted);
+    background: var(--bg-main);
+    color: var(--text-main);
+    font: inherit;
+}
+
+.sa-demo-form button {
+    padding: 10px 18px;
+    border: none;
+    border-radius: 6px;
+    background: var(--btn-bg);
+    color: var(--btn-text);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.sa-demo-form button:hover:not(:disabled) {
+    background: var(--primary-hover);
+}
+
+.sa-demo-form button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+.sa-demo-request {
+    margin-bottom: 16px;
+    font-size: 0.92rem;
+}
+
+.sa-section .sa-demo-error {
+    padding: 10px 14px;
+    border-radius: 6px;
+    border: 1px solid var(--sticker-r);
+}
+
+.sa-demo-result {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 24px;
+    align-items: center;
+}
+
+/* A fixed height, so puzzles of different shapes don't move the page. */
+.sa-demo-picture {
+    height: 260px;
+    padding: 16px;
+    border-radius: 8px;
+    background: var(--scramble-image-bg);
+}
+
+.sa-demo-picture img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.sa-demo-puzzle {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--text-muted);
+}
+
+/* pre-wrap keeps the line breaks of a megaminx scramble. */
+.sa-section .sa-demo-scramble {
+    margin: 4px 0 0;
+    font-family: var(--font-geist-mono), monospace;
+    font-size: 0.9rem;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 768px) {
+    .sa-title {
+        font-size: 2.2rem;
+    }
+
+    .sa-endpoint,
+    .sa-demo {
+        padding: 18px;
+    }
+
+    .sa-param,
+    .sa-demo-result {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

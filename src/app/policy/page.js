@@ -1,9 +1,10 @@
 import React from "react";
+import Link from "next/link";
 import '../../styles/Features.css';
 
 export const metadata = {
     title: "Privacy Policy",
-    description: "Cube Crafter privacy policy. Learn what data our Discord bot and website collect, how we use it, and how to delete it.",
+    description: "Cube Crafter privacy policy. Learn what data our Discord bot, website and API collect, how we use it, and how to delete it.",
 };
 
 const Policy = () => {
@@ -11,12 +12,12 @@ const Policy = () => {
     <>
       <div className="policy">
         <h1 className="header">Privacy Policy for Cube Crafter</h1>
-        <p><strong>Last updated:</strong> December 21, 2026</p>
+        <p><strong>Last updated:</strong> December 23, 2026</p>
 
         <h2>1. Introduction</h2>
         <p>
           This Privacy Policy explains what data Cube Crafter collects, how we use it, who can see it, and how you can get it changed or deleted.
-          It covers the Cube Crafter Discord bot and this website, cubecrafter.app.
+          It covers the Cube Crafter Discord bot, this website, cubecrafter.app, and the Cube Crafter API, api.cubecrafter.app.
         </p>
 
         <h2>2. Information We Collect</h2>
@@ -39,6 +40,12 @@ const Policy = () => {
           <li><strong>Theme:</strong> Your light or dark theme choice is saved in your own browser. It is not sent to us.</li>
         </ul>
 
+        <h3>When you use the API</h3>
+        <ul>
+          <li><strong>IP address:</strong> The API receives your IP address with each request and uses it to limit how many requests one visitor can send. We do not keep a log of requests.</li>
+        </ul>
+        <p>The demo on our <Link href="/scramble-api">Scramble API page</Link> calls the API from your browser, so this applies to it too.</p>
+
         <h2>3. How We Use Your Information</h2>
         <ul>
           <li><strong>To run the bot:</strong> To time and save your solves, show your history, averages and personal bests, run the daily challenge and its leaderboard, and send the reminders you ask for.</li>
@@ -57,7 +64,7 @@ const Policy = () => {
         <p>We use these companies to run Cube Crafter. They process data for the purposes listed here:</p>
         <ul>
           <li><strong><a href="https://discord.com/privacy" target="_blank" rel="noopener noreferrer">Discord</a>:</strong> Delivers your commands to the bot and the bot&apos;s replies and reminders to you.</li>
-          <li><strong><a href="https://aws.amazon.com/privacy/" target="_blank" rel="noopener noreferrer">Amazon Web Services</a>:</strong> Hosts the bot, its database and its backups.</li>
+          <li><strong><a href="https://aws.amazon.com/privacy/" target="_blank" rel="noopener noreferrer">Amazon Web Services</a>:</strong> Hosts the bot, its database and its backups, and the API.</li>
           <li><strong><a href="https://vercel.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer">Vercel</a>:</strong> Hosts this website and provides its analytics. Like any web host, it receives your IP address when you visit.</li>
           <li><strong><a href="https://formspree.io/legal/privacy-policy/" target="_blank" rel="noopener noreferrer">Formspree</a>:</strong> Receives and stores the feature requests you send, and may collect technical details such as your IP address.</li>
         </ul>

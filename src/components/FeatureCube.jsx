@@ -93,7 +93,7 @@ const FeatureCube = () => {
                   </p>
                   <a href="https://discord.com/oauth2/authorize?client_id=1197268536918278236"
                     className="btn"
-                    style={{ background: 'white', color: 'var(--primary-color)', padding: '15px 40px', fontWeight: 'bold' }}>
+                    style={{ background: 'white', color: '#23214c', padding: '15px 40px', fontWeight: 'bold' }}>
                     Invite Bot
                   </a>
                 </div>

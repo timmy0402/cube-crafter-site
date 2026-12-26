@@ -44,7 +44,7 @@ const Policy = () => {
         <ul>
           <li><strong>IP address:</strong> The API receives your IP address with each request and uses it to limit how many requests one visitor can send. We do not keep a log of requests.</li>
         </ul>
-        <p>The demo on our <Link href="/scramble-api">Scramble API page</Link> calls the API from your browser, so this applies to it too.</p>
+        <p>The demos on our <Link href="/scramble-api">Scramble API page</Link> call the API from your browser, so this applies to them too.</p>
 
         <h2>3. How We Use Your Information</h2>
         <ul>

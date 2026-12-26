@@ -41,7 +41,7 @@ Each top-level folder under `src/app/` is a route:
 - `/` (`page.js`): `Hero` + `FeaturesGrid`
 - `features/`: renders the interactive `FeatureCube` carousel
 - `commands/`: command reference; the list is a hardcoded `commands` array in `page.js`
-- `scramble-api/`: documentation for the public API at `api.cubecrafter.app`, with a live demo (`ScrambleDemo`) and a generated share image (`opengraph-image.js`)
+- `scramble-api/`: documentation for the public API at `api.cubecrafter.app`, with a menu on the left (`ApiMenu`), live demos (`ScrambleDemo`, `TrainerDemo`) and a generated share image (`opengraph-image.js`). The content is in `reference.js`. Its `MENU` lists the section ids of `page.js`, so change the two together
 - `feature-request/`: Formspree-backed form (`FeatureRequestForm`, with a `_gotcha` honeypot)
 - `contact/`, `policy/`, `terms/`: static pages
 
@@ -59,13 +59,13 @@ The site has no data source for bot features; everything is hardcoded and must b
 - Homepage feature rows: `ROW_FEATURES` in `src/components/FeaturesGrid.jsx`
 - Sample bot replies (homepage rows and features carousel): `src/components/DiscordReplies.jsx`. Wording, colors and buttons copy `app/endpoints/embed` and `app/endpoints/component/timer.go` in `cube-crafter-golang`. The scramble and its sticker letters must match, and so must the solves and their Ao5/Ao12
 - Features carousel: `src/components/FeatureCube.jsx`
-- API documentation: the arrays and examples in `src/app/scramble-api/page.js`. These mirror the separate `cube-crafter-api` repo, not the bot: `PuzzleController.kt`, `Puzzle.kt` and the limits in `deploy/lightsail/traefik/dynamic.yml`
+- API documentation: the arrays and examples in `src/app/scramble-api/reference.js`, and the text in `page.js` beside it. These mirror the separate `cube-crafter-api` repo, not the bot: `PuzzleController.kt`, `Puzzle.kt`, `CubeNotation.kt`, `TrainerController.kt`, `AlgorithmSet.kt` and the limits in `deploy/lightsail/traefik/dynamic.yml`. The usual sticker colors aren't in the API: they come from `getDefaultColorScheme` in TNoodle's puzzle classes
 - The bot's Discord client ID (`1197268536918278236`) is hardcoded in the invite links in `Hero.jsx`, `Navbar.jsx`, and `FeaturesGrid.jsx`, the top.gg vote link in `Hero.jsx`, and the `/invite` redirect in `next.config.mjs`.
 - Command names like `/leaderboard` appear as bare strings in the RSC payload, and Googlebot crawls them as relative URLs, so Search Console may list them as "Not found (404)". That's expected and harmless; don't add routes or robots.txt rules for them. `/invite` is the exception, served by the redirect above.
 
 ### Component conventions
 
-- `'use client'` is used only where interactivity or browser APIs require it (currently `ThemeProvider`, `ThemeToggle`, `Navbar`, `FeatureCube`, `ServerCount`, `FeatureRequestForm`, `Hero`, `ScrambleDemo`, `CopyButton`). Keep it off by default.
+- `'use client'` is used only where interactivity or browser APIs require it (currently `ThemeProvider`, `ThemeToggle`, `Navbar`, `FeatureCube`, `ServerCount`, `FeatureRequestForm`, `Hero`, `ScrambleDemo`, `TrainerDemo`, `ApiMenu`, `CopyButton`). Keep it off by default.
 - Icons are individual JSX components in `src/components/icons/`, not an icon font or external lib.
 - Styling: per-component plain `.css` files in `src/styles/`, imported directly by the component or page. These are **global** stylesheets, not CSS Modules, so class names are prefixed per component to avoid collisions (e.g. `fg-` for FeaturesGrid, `fr-` for FeatureRequest, `sa-` for ScrambleApi). Follow that pattern for new components. No Tailwind.
 - `styled-components` and `react-router-dom` are in `package.json` but unused; don't introduce them (routing is the App Router's `next/link`).

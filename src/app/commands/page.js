@@ -34,7 +34,7 @@ const commands = [
     },
     {
         name: "/adjust_time",
-        description: "Adjust a speicific solve from your history by adding +2 or mark DNF",
+        description: "Adjust a specific solve from your history by adding +2 or marking it DNF.",
         usage: "/adjust_time id: 123 operation: +2/DNF"
     },
     {

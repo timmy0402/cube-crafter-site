@@ -96,7 +96,7 @@ const FeaturesGrid = () => {
                         </h2>
                     </div>
                     <p className="fg-lede">
-                        Six commands, no setup. The bot meets your community where it
+                        Just slash commands, no setup. The bot meets your community where it
                         already is.
                     </p>
                 </header>

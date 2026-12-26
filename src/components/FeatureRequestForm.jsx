@@ -35,7 +35,7 @@ const FeatureRequestForm = () => {
                     </button>
                 </div>
             ) : (
-                <form className="fr-form" onSubmit={handleSubmit} noValidate>
+                <form className="fr-form" onSubmit={handleSubmit}>
                     <div className="fr-field">
                         <label htmlFor="name">Your name <span className="fr-optional">(optional)</span></label>
                         <input

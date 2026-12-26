@@ -3,6 +3,7 @@ import Link from "next/link";
 import ApiMenu from "@/components/ApiMenu";
 import CopyButton from "@/components/CopyButton";
 import ScrambleDemo from "@/components/ScrambleDemo";
+import SectionLink from "@/components/SectionLink";
 import TrainerDemo from "@/components/TrainerDemo";
 import {
     ALGORITHM_SETS,
@@ -157,7 +158,7 @@ const ScrambleApi = () => {
                         <h3>Supported events</h3>
                         <p>
                             Events are named by their WCA event ID. Capital letters work too. Every event has scrambles,
-                            pictures and the solution check. Some also have a <a href="#solve">solver</a>.
+                            pictures and the solution check. Some also have a <SectionLink id="solve">solver</SectionLink>.
                         </p>
                         <table className="sa-table">
                             <thead>
@@ -232,7 +233,7 @@ const ScrambleApi = () => {
                         </p>
                         <CopyableCode label="Sticker colors request">{`curl "${API_URL}${COLORS_EXAMPLE}"`}</CopyableCode>
                         <p>
-                            The names are the <code>faces</code> in the <a href="#list-events">list of events</a>.
+                            The names are the <code>faces</code> in the <SectionLink id="list-events">list of events</SectionLink>.
                             Capital letters matter.
                         </p>
                         <table className="sa-table">
@@ -261,26 +262,28 @@ const ScrambleApi = () => {
                     <section id="notation" className="sa-section">
                         <h3>Move notation</h3>
                         <p>
-                            People write more kinds of moves than scrambles contain, so <a href="#solve">solve</a> and{" "}
-                            <a href="#check">check</a> take some extra ones for cubes:
+                            People write more kinds of moves than scrambles contain, so <SectionLink id="solve">solve</SectionLink> and{" "}
+                            <SectionLink id="check">check</SectionLink> take some extra ones for cubes. Pictures don&apos;t take
+                            them all:
                         </p>
                         <table className="sa-table">
                             <thead>
-                                <tr><th scope="col">Moves</th><th scope="col">Where they work</th></tr>
+                                <tr><th scope="col">Moves</th><th scope="col">Cubes</th><th scope="col">In pictures</th></tr>
                             </thead>
                             <tbody>
                                 {NOTATION.map((row) => (
-                                    <tr key={row.where}>
+                                    <tr key={row.moves[0]}>
                                         <td><CodeList items={row.moves} /></td>
-                                        <td>{row.where}</td>
+                                        <td>{row.cubes}</td>
+                                        <td>{row.pictures}</td>
                                     </tr>
                                 ))}
                             </tbody>
                         </table>
                         <p>
                             On bigger cubes, write <code>Rw</code> or <code>3Rw</code>. <code>M</code> and{" "}
-                            <code>r</code> are refused there, because they don&apos;t mean the same to everybody. Pictures
-                            only take the notation of the scrambles.
+                            <code>r</code> are refused there, because they don&apos;t mean the same to everybody. Puzzles
+                            that aren&apos;t cubes only take the notation of their own scrambles.
                         </p>
                     </section>
                 </section>

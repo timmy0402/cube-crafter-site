@@ -81,13 +81,7 @@ const TrainerDemo = ({ apiUrl, sets }) => {
                 <span className="sa-method">GET</span> <code>{requestUrl}</code>
             </div>
 
-            <DemoResult
-                name={result.name}
-                scramble={result.scramble}
-                image={result.image}
-                failed={failed}
-                onImageError={() => setFailed(true)}
-            />
+            <DemoResult name={result.name} scramble={result.scramble} image={result.image} failed={failed} />
         </div>
     );
 };

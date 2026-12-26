@@ -294,12 +294,15 @@ export const TRAINER_ENDPOINTS = [
     },
 ];
 
+// Moves on cubes. cubes is where solution and check take them. Pictures leave the
+// moves to TNoodle, which knows fewer.
 export const NOTATION = [
-    { moves: ["R", "U2", "F'", "Rw", "3Rw"], where: "The notation of the scrambles. It works everywhere." },
-    { moves: ["x", "y", "z"], where: "Turns of the whole cube, on every cube." },
-    { moves: ["R2'"], where: "The same as R2, on every cube." },
-    { moves: ["M", "E", "S"], where: "Slice turns, on the 3x3x3 only." },
-    { moves: ["r", "u", "f"], where: "Lowercase wide turns, on the 3x3x3 only." },
+    { moves: ["R", "U2", "F'", "Rw"], cubes: "All", pictures: "Yes" },
+    { moves: ["3Rw"], cubes: "4x4x4 and bigger", pictures: "Yes" },
+    { moves: ["x", "y", "z"], cubes: "All", pictures: "Yes, except on the 2x2x2" },
+    { moves: ["R2'"], cubes: "All", pictures: "No" },
+    { moves: ["M", "E", "S"], cubes: "3x3x3 only", pictures: "No" },
+    { moves: ["r", "u", "f"], cubes: "3x3x3 only", pictures: "No" },
 ];
 
 export const ERRORS = [

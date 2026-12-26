@@ -41,7 +41,7 @@ Each top-level folder under `src/app/` is a route:
 - `/` (`page.js`): `Hero` + `FeaturesGrid`
 - `features/`: renders the interactive `FeatureCube` carousel
 - `commands/`: command reference; the list is a hardcoded `commands` array in `page.js`
-- `scramble-api/`: documentation for the public API at `api.cubecrafter.app`, with a menu on the left (`ApiMenu`), live demos (`ScrambleDemo`, `TrainerDemo`) and a generated share image (`opengraph-image.js`). The content is in `reference.js`. Its `MENU` lists the section ids of `page.js`, so change the two together
+- `scramble-api/`: documentation for the public API at `api.cubecrafter.app`, with a menu on the left (`ApiMenu`), live demos (`ScrambleDemo`, `TrainerDemo`) and a generated share image (`opengraph-image.js`). The content is in `reference.js`. Its `MENU` lists the section ids of `page.js`, so change the two together. Links between its sections are `SectionLink`s: a plain `<a href="#id">` breaks Back from another page, and `next/link` waits for the server
 - `feature-request/`: Formspree-backed form (`FeatureRequestForm`, with a `_gotcha` honeypot)
 - `contact/`, `policy/`, `terms/`: static pages
 
@@ -65,7 +65,7 @@ The site has no data source for bot features; everything is hardcoded and must b
 
 ### Component conventions
 
-- `'use client'` is used only where interactivity or browser APIs require it (currently `ThemeProvider`, `ThemeToggle`, `Navbar`, `FeatureCube`, `ServerCount`, `FeatureRequestForm`, `Hero`, `ScrambleDemo`, `TrainerDemo`, `ApiMenu`, `CopyButton`). Keep it off by default.
+- `'use client'` is used only where interactivity or browser APIs require it (currently `ThemeProvider`, `ThemeToggle`, `Navbar`, `FeatureCube`, `ServerCount`, `FeatureRequestForm`, `Hero`, `ScrambleDemo`, `TrainerDemo`, `DemoResult`, `ApiMenu`, `SectionLink`, `CopyButton`). Keep it off by default.
 - Icons are individual JSX components in `src/components/icons/`, not an icon font or external lib.
 - Styling: per-component plain `.css` files in `src/styles/`, imported directly by the component or page. These are **global** stylesheets, not CSS Modules, so class names are prefixed per component to avoid collisions (e.g. `fg-` for FeaturesGrid, `fr-` for FeatureRequest, `sa-` for ScrambleApi). Follow that pattern for new components. No Tailwind.
 - `styled-components` and `react-router-dom` are in `package.json` but unused; don't introduce them (routing is the App Router's `next/link`).

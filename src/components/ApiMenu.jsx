@@ -1,5 +1,6 @@
 "use client";
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
+import SectionLink from "./SectionLink";
 
 // A section counts as the one being read once its top is this close to the top of
 // the screen. A link leaves it about 140px down (scroll-padding-top in
@@ -32,7 +33,9 @@ const ApiMenu = ({ groups }) => {
     const currentGroup = groups.find((group) => group.items.some((item) => item.id === currentId));
     const currentItem = currentGroup.items.find((item) => item.id === currentId);
 
-    useEffect(() => {
+    // A layout effect, because it stops as soon as the sections are gone. A normal one
+    // still gets the scroll event of the next page, and finds no sections.
+    useLayoutEffect(() => {
         const ids = groups.flatMap((group) => group.items.map((item) => item.id));
         let frame = null;
         const update = () => {
@@ -84,6 +87,13 @@ const ApiMenu = ({ groups }) => {
         };
     }, [isOpen]);
 
+    // Sets the highlight too: at the end of the page a link may not scroll, and
+    // SectionLink changes the address without a hashchange event.
+    const follow = (id) => {
+        setIsOpen(false);
+        setCurrentId(id);
+    };
+
     return (
         <nav className="sa-menu" aria-label="API documentation" ref={menu}>
             <button
@@ -107,13 +117,13 @@ const ApiMenu = ({ groups }) => {
                         <ul aria-label={group.label}>
                             {group.items.map((item) => (
                                 <li key={item.id}>
-                                    <a
-                                        href={`#${item.id}`}
+                                    <SectionLink
+                                        id={item.id}
                                         aria-current={item.id === currentId ? "location" : undefined}
-                                        onClick={() => setIsOpen(false)}
+                                        onFollow={() => follow(item.id)}
                                     >
                                         {item.label}
-                                    </a>
+                                    </SectionLink>
                                 </li>
                             ))}
                         </ul>

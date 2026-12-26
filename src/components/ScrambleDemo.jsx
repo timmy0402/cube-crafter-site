@@ -24,7 +24,7 @@ const getJson = async (url) => {
 
 const ScrambleDemo = ({ apiUrl, puzzles }) => {
     const [puzzleId, setPuzzleId] = useState(SAMPLE.puzzleId);
-    // solving and solution belong to one scramble, so they are part of the result.
+    // solving, solution and solveFailed belong to one scramble, so they are part of the result.
     const [result, setResult] = useState(SAMPLE);
     const [loading, setLoading] = useState(false);
     const [failed, setFailed] = useState(false);
@@ -53,11 +53,17 @@ const ScrambleDemo = ({ apiUrl, puzzles }) => {
         return () => clearTimeout(timer);
     }, [pickedColors]);
 
+    // Everything the visitor does next takes the error message away.
+    const clearErrors = () => {
+        setFailed(false);
+        setResult((current) => ({ ...current, solveFailed: false }));
+    };
+
     const generate = async (event) => {
         event.preventDefault();
         if (loading) return;
         setLoading(true);
-        setFailed(false);
+        clearErrors();
         try {
             const { scrambles } = await getJson(requestUrl);
             setResult({
@@ -79,8 +85,8 @@ const ScrambleDemo = ({ apiUrl, puzzles }) => {
         const update = (change) =>
             setResult((current) => (current.image === result.image ? { ...current, ...change } : current));
 
-        update({ solving: true, solveFailed: false });
-        setFailed(false);
+        clearErrors();
+        update({ solving: true });
         try {
             const { solution } = await getJson(solutionUrl);
             update({ solving: false, solution });
@@ -91,11 +97,12 @@ const ScrambleDemo = ({ apiUrl, puzzles }) => {
     };
 
     const pickColor = (face, value) => {
-        setFailed(false);
+        clearErrors();
         setPickedColors((current) => ({ ...current, [face]: value.slice(1) }));
     };
 
     const resetColors = () => {
+        clearErrors();
         setPickedColors({});
         setDrawnColors({});
     };
@@ -128,7 +135,6 @@ const ScrambleDemo = ({ apiUrl, puzzles }) => {
                 scramble={result.scramble}
                 image={colors ? pictureUrl : result.image}
                 failed={failed || result.solveFailed}
-                onImageError={() => setFailed(true)}
             >
                 {puzzle.solver && (
                     <button type="button" className="sa-demo-solve" onClick={solve} aria-disabled={Boolean(result.solving)}>

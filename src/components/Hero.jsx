@@ -6,7 +6,7 @@ import "../styles/Hero.css";
 import ServerCount from "./ServerCount";
 
 const STATS = [
-    { v: "WCA",   l: "Official algos" },
+    { v: "WCA",   l: "Official scrambles" },
     { v: "Daily", l: "Competitions" },
     { v: "Free",  l: "For any server" },
     { v: "24/7", l: "Uptime" },

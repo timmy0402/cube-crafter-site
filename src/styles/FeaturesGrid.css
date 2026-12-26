@@ -193,6 +193,7 @@
 }
 
 .fg-tag {
+    display: inline-block;
     align-self: flex-start;
     font-family: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
     font-size: 0.72rem;

@@ -69,8 +69,6 @@
 
 .sa-section {
     margin-bottom: 56px;
-    /* Keeps the heading clear of the sticky navbar after a jump. */
-    scroll-margin-top: 130px;
 }
 
 .sa-section h2 {

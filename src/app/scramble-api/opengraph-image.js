@@ -29,8 +29,8 @@ export default async function Image() {
                 <div style={{ display: "flex", flexDirection: "column", width: 540 }}>
                     <div style={{ fontSize: 30, color: "#342f9b" }}>Cube Crafter</div>
                     <div style={{ fontSize: 76, lineHeight: 1.1, marginTop: 16 }}>Rubik&apos;s Cube Scramble API</div>
-                    <div style={{ fontSize: 30, marginTop: 28 }}>Free WCA scrambles and images.</div>
-                    <div style={{ fontSize: 30, marginTop: 6 }}>No API key.</div>
+                    <div style={{ fontSize: 30, marginTop: 28 }}>Scrambles, images, a solver and</div>
+                    <div style={{ fontSize: 30, marginTop: 6 }}>an algorithm trainer. Free, no key.</div>
                     <div style={{ fontSize: 28, marginTop: 28, color: "#342f9b" }}>api.cubecrafter.app</div>
                 </div>
                 {/* eslint-disable-next-line @next/next/no-img-element */}

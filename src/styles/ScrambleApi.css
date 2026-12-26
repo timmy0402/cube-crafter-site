@@ -1,37 +1,93 @@
-/* ScrambleApi.css: the /scramble-api page and its demo */
+/* ScrambleApi.css: the /scramble-api page, its menu and its demos */
 .sa-container {
-    max-width: 900px;
+    display: grid;
+    grid-template-columns: 230px minmax(0, 1fr);
+    gap: 48px;
+    align-items: start;
+    max-width: 1200px;
     margin: 0 auto;
-    padding: 60px 20px;
+    padding: 40px 20px 60px;
     color: var(--text-main);
     line-height: 1.7;
 }
 
+/* Menu */
+.sa-menu {
+    position: sticky;
+    /* The navbar is 105px tall. */
+    top: 125px;
+}
+
+.sa-menu-toggle {
+    display: none;
+}
+
+.sa-menu-list {
+    max-height: calc(100vh - 145px);
+    /* Room for the focus ring, which the scroll edge would cut off. */
+    padding: 4px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+.sa-menu-group + .sa-menu-group {
+    margin-top: 14px;
+}
+
+.sa-menu-label {
+    padding: 0 12px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+}
+
+.sa-menu-group ul {
+    list-style: none;
+}
+
+.sa-menu-group a {
+    display: block;
+    padding: 3px 12px;
+    border-radius: 6px;
+    font-size: 0.92rem;
+}
+
+.sa-menu-group a:hover {
+    color: var(--primary-hover);
+}
+
+.sa-menu-group a[aria-current] {
+    background: var(--secondary-color);
+    color: var(--primary-color);
+    font-weight: 700;
+}
+
+/* Header */
 .sa-header {
-    text-align: center;
-    margin-bottom: 32px;
+    margin-bottom: 48px;
 }
 
 .sa-title {
-    font-size: 3rem;
+    font-size: 2.6rem;
     font-weight: 800;
     line-height: 1.15;
-    margin-bottom: 16px;
+    margin-bottom: 14px;
     color: var(--primary-color);
 }
 
 .sa-subtitle {
-    font-size: 1.15rem;
+    font-size: 1.1rem;
     color: var(--text-muted);
-    max-width: 640px;
-    margin: 0 auto 24px;
+    max-width: 680px;
+    margin-bottom: 20px;
 }
 
 .sa-base {
     display: inline-flex;
     flex-wrap: wrap;
     align-items: center;
-    justify-content: center;
     gap: 4px 12px;
     padding: 10px 18px;
     border-radius: 8px;
@@ -46,58 +102,57 @@
     color: var(--text-muted);
 }
 
-.sa-toc {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 8px;
-    margin-bottom: 48px;
+/* Sections: a group for each heading of the menu, with a section for each link */
+/* The line is above the heading: below it, it would show under the navbar after a
+   jump to the first section. */
+.sa-group + .sa-group {
+    margin-top: 56px;
+    padding-top: 36px;
+    border-top: 2px solid var(--secondary-color);
 }
 
-.sa-toc a {
-    padding: 4px 14px;
-    border-radius: 20px;
-    font-size: 0.9rem;
-    font-weight: 600;
-    background: var(--secondary-color);
+.sa-group h2 {
+    margin-bottom: 24px;
+    font-size: 1.8rem;
+    font-weight: 800;
     color: var(--primary-color);
-}
-
-.sa-toc a:hover {
-    color: var(--primary-hover);
 }
 
 .sa-section {
-    margin-bottom: 56px;
+    margin-bottom: 40px;
 }
 
-.sa-section h2 {
-    font-size: 1.8rem;
-    font-weight: 800;
-    margin-bottom: 14px;
-    color: var(--primary-color);
+/* A link to a section moves the focus there, but there is nothing to press. */
+.sa-section:focus {
+    outline: none;
 }
 
-.sa-section h3 {
-    font-size: 1.2rem;
+.sa-group h3 {
+    font-size: 1.3rem;
     font-weight: 700;
-    margin: 20px 0 10px;
+    margin-bottom: 10px;
 }
 
-.sa-section p {
-    margin-bottom: 14px;
-}
-
-.sa-section ul {
-    padding-left: 22px;
-}
-
-.sa-section li {
+.sa-group h4 {
+    font-size: 1.05rem;
+    font-weight: 700;
     margin-bottom: 8px;
 }
 
-.sa-section li a,
-.sa-section p a {
+.sa-group p {
+    margin-bottom: 14px;
+}
+
+.sa-group ul {
+    padding-left: 22px;
+}
+
+.sa-group li {
+    margin-bottom: 8px;
+}
+
+.sa-group li a,
+.sa-group p a {
     color: var(--primary-color);
     text-decoration: underline;
 }
@@ -163,20 +218,21 @@
 
 /* Endpoints */
 .sa-endpoint {
-    margin-bottom: 24px;
     padding: 24px;
     border-radius: 16px;
     background: var(--bg-card);
     box-shadow: 0 10px 30px var(--shadow-color);
 }
 
-.sa-section .sa-endpoint-title {
-    margin-top: 0;
+/* Boxes on a card need the page's color to stand out. */
+.sa-endpoint .sa-code,
+.sa-endpoint .sa-copyable,
+.sa-demo .sa-copyable {
+    background: var(--bg-main);
 }
 
-.sa-endpoint .sa-copyable {
+.sa-endpoint > :last-child {
     margin-bottom: 0;
-    background: var(--bg-main);
 }
 
 .sa-path {
@@ -261,7 +317,9 @@
     font: inherit;
 }
 
-.sa-demo-form button {
+.sa-demo-form button,
+.sa-demo-no-picture button,
+.sa-demo-solve {
     padding: 10px 18px;
     border: none;
     border-radius: 6px;
@@ -272,11 +330,14 @@
     cursor: pointer;
 }
 
-.sa-demo-form button:hover:not(:disabled) {
+.sa-demo-form button:hover,
+.sa-demo-no-picture button:hover,
+.sa-demo-solve:hover {
     background: var(--primary-hover);
 }
 
-.sa-demo-form button:disabled {
+.sa-demo-form button[aria-disabled="true"],
+.sa-demo-solve[aria-disabled="true"] {
     opacity: 0.6;
     cursor: wait;
 }
@@ -286,7 +347,7 @@
     font-size: 0.92rem;
 }
 
-.sa-section .sa-demo-error {
+.sa-group .sa-demo-error {
     padding: 10px 14px;
     border-radius: 6px;
     border: 1px solid var(--sticker-r);
@@ -314,6 +375,17 @@
     object-fit: contain;
 }
 
+/* In place of a picture that didn't load. */
+.sa-demo-no-picture {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    text-align: center;
+    color: var(--scramble-image-text);
+}
+
 .sa-demo-puzzle {
     font-size: 0.85rem;
     font-weight: 700;
@@ -321,7 +393,7 @@
 }
 
 /* pre-wrap keeps the line breaks of a megaminx scramble. */
-.sa-section .sa-demo-scramble {
+.sa-group .sa-demo-scramble {
     margin: 4px 0 0;
     font-family: var(--font-geist-mono), monospace;
     font-size: 0.9rem;
@@ -329,9 +401,167 @@
     overflow-wrap: anywhere;
 }
 
+.sa-demo-solve {
+    margin-top: 14px;
+}
+
+.sa-demo-solution {
+    margin-top: 14px;
+}
+
+.sa-demo-solution .sa-demo-request {
+    margin: 8px 0 0;
+    font-size: 0.8rem;
+}
+
+.sa-demo-colors {
+    margin-top: 20px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border-color);
+}
+
+.sa-demo-colors summary {
+    width: fit-content;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.sa-demo-faces {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 20px;
+    margin: 14px 0;
+}
+
+.sa-demo-faces label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+}
+
+.sa-demo-faces input {
+    width: 38px;
+    height: 30px;
+    padding: 2px;
+    border: 1px solid var(--text-muted);
+    border-radius: 6px;
+    background: var(--bg-main);
+    cursor: pointer;
+}
+
+.sa-demo-reset {
+    padding: 6px 14px;
+    border: none;
+    border-radius: 6px;
+    background: var(--secondary-color);
+    color: var(--primary-color);
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.sa-demo-reset:hover {
+    color: var(--primary-hover);
+}
+
+/* Where the navbar folds up too, the menu becomes a bar below it. */
+@media (max-width: 959px) {
+    .sa-container {
+        display: block;
+        padding-top: 0;
+    }
+
+    .sa-menu {
+        top: 105px;
+        z-index: 50;
+        /* As wide as the screen, past the padding of the container. */
+        margin: 0 -20px 28px;
+        background: var(--bg-card);
+        border-bottom: 1px solid var(--border-color);
+        box-shadow: 0 4px 10px var(--shadow-color);
+    }
+
+    .sa-menu-toggle {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        width: 100%;
+        height: 48px;
+        padding: 0 20px;
+        border: none;
+        background: none;
+        color: var(--text-main);
+        font: inherit;
+        font-weight: 700;
+        text-align: left;
+        cursor: pointer;
+    }
+
+    .sa-menu-toggle:focus-visible {
+        outline-offset: -3px;
+    }
+
+    .sa-menu-place {
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+    }
+
+    .sa-menu-place-group {
+        margin-right: 6px;
+        font-weight: 400;
+        color: var(--text-muted);
+    }
+
+    .sa-menu-arrow {
+        flex-shrink: 0;
+        width: 9px;
+        height: 9px;
+        margin-top: -4px;
+        border-right: 2px solid;
+        border-bottom: 2px solid;
+        transform: rotate(45deg);
+    }
+
+    .sa-menu-toggle[aria-expanded="true"] .sa-menu-arrow {
+        margin-top: 4px;
+        transform: rotate(225deg);
+    }
+
+    .sa-menu-list {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        /* What the navbar and the bar leave of the screen. */
+        max-height: calc(100dvh - 105px - 49px);
+        padding: 12px 8px 20px;
+        background: var(--bg-card);
+        box-shadow: 0 10px 20px var(--shadow-strong);
+    }
+
+    .sa-menu-list.open {
+        display: block;
+    }
+
+    .sa-menu-group a {
+        padding: 8px 12px;
+    }
+
+    /* Keeps the bar off a linked section, on top of the navbar's scroll-padding-top. */
+    .sa-section,
+    .sa-group {
+        scroll-margin-top: 50px;
+    }
+}
+
 @media (max-width: 768px) {
     .sa-title {
-        font-size: 2.2rem;
+        font-size: 2rem;
     }
 
     .sa-endpoint,

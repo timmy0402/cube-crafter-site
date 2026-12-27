@@ -44,7 +44,7 @@ const ROW_FEATURES = [
         id: "scramble",
         tag: "/scramble",
         title: "Official WCA scrambles",
-        desc: "Generate scrambles for 2×2 through 7×7, plus Pyraminx, Megaminx, Skewb and Square-1 — every face rendered inline so the cube state is right there in chat.",
+        desc: "Generate scrambles for 2×2 through 7×7, Pyraminx, Megaminx, Skewb, Square-1, Clock and FTO, plus 3×3 one-handed and blindfolded — every face rendered inline so the cube state is right there in chat.",
         reply: <ScrambleReply />,
     },
     {

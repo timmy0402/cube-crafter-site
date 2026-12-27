@@ -55,7 +55,8 @@ Only one route: `src/app/api/stats/route.js` (Discord guild count via `GET https
 
 The site has no data source for bot features; everything is hardcoded and must be updated by hand when `rubik-bot` changes:
 
-- Command reference: `commands` array in `src/app/commands/page.js`
+- Command reference: `commands` array in `src/app/commands/page.js`. The example usages must use the option names in `app/endpoints/command` in `cube-crafter-golang`, which aren't always the obvious ones (`/stopwatch` takes `arg`, not `puzzle`)
+- Supported puzzles: `PUZZLES` in `src/app/commands/page.js`, and the `/scramble` text in `ROW_FEATURES`. They mirror `infos` in `app/domain/puzzle/puzzle.go` in `cube-crafter-golang`
 - Homepage feature rows: `ROW_FEATURES` in `src/components/FeaturesGrid.jsx`
 - Sample bot replies (homepage rows and features carousel): `src/components/DiscordReplies.jsx`. Wording, colors and buttons copy `app/endpoints/embed` and `app/endpoints/component/timer.go` in `cube-crafter-golang`. The scramble and its sticker letters must match, and so must the solves and their Ao5/Ao12
 - Features carousel: `src/components/FeatureCube.jsx`

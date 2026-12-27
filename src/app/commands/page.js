@@ -6,6 +6,16 @@ export const metadata = {
     description: "Complete Cube Crafter command reference: /scramble, /stopwatch, /time, /daily, /oll, /pll, and more Discord bot commands.",
 };
 
+// The puzzles the bot supports, in the order its commands offer them. Mirrors infos
+// in app/domain/puzzle/puzzle.go in cube-crafter-golang.
+const PUZZLES = [
+    "2x2", "3x3", "4x4", "5x5", "6x6", "7x7",
+    "Pyraminx", "Square-1", "Megaminx", "Skewb", "Clock", "FTO",
+    "3x3 one-handed", "3x3 blindfolded",
+];
+
+// The usages name each option as Discord shows it: see app/endpoints/command in
+// cube-crafter-golang.
 const commands = [
     {
         name: "/scramble",
@@ -14,13 +24,13 @@ const commands = [
     },
     {
         name: "/sessions",
-        description: "Generates multiple scrambles of the same puzzle type",
+        description: "Generates multiple scrambles of the same cube, 2x2 to 7x7. Up to 10 at a time, fewer for 5x5 and bigger.",
         usage: "/sessions puzzle: 3x3 count: 10"
     },
     {
         name: "/stopwatch",
-        description: "Launches an interactive stopwatch to record your solves directly in Discord. Automatically logs results.",
-        usage: "/stopwatch puzzle: 3x3"
+        description: "Launches an interactive stopwatch to record your solves directly in Discord. Automatically logs results. A solve can take up to 14 minutes.",
+        usage: "/stopwatch arg: 3x3"
     },
     {
         name: "/time",
@@ -30,22 +40,22 @@ const commands = [
     {
         name: "/delete_time",
         description: "Removes a specific solve from your history using its unique TimeID (found in /time output).",
-        usage: "/delete_time id: 12345"
+        usage: "/delete_time timeid: 12345"
     },
     {
         name: "/adjust_time",
         description: "Adjust a specific solve from your history by adding +2 or marking it DNF.",
-        usage: "/adjust_time id: 123 operation: +2/DNF"
+        usage: "/adjust_time timeid: 123 operation: +2/DNF"
     },
     {
         name: "/oll",
         description: "View OLL (Orientation of the Last Layer) algorithms with visual guides. Supports filtering by group.",
-        usage: "/oll group: Dot"
+        usage: "/oll arg: Dot"
     },
     {
         name: "/pll",
         description: "View PLL (Permutation of the Last Layer) algorithms with visual guides. Supports filtering by group.",
-        usage: "/pll group: Edges Only"
+        usage: "/pll arg: Edges Only"
     },
     {
         name: "/personal_bests",
@@ -86,6 +96,20 @@ const Commands = () => {
                 <h1 className="commands-title">Commands Reference</h1>
                 <p className="commands-subtitle">Master every feature of Cube Crafter</p>
             </div>
+
+            <section className="commands-puzzles">
+                <h2 className="commands-puzzles-title">Supported puzzles</h2>
+                <ul className="commands-puzzles-list">
+                    {PUZZLES.map((puzzle) => (
+                        <li key={puzzle} className="commands-puzzle">{puzzle}</li>
+                    ))}
+                </ul>
+                <p className="commands-puzzles-note">
+                    /scramble, /stopwatch, /time and /personal_bests work with all of them, and /sessions
+                    with 2x2 to 7x7. One-handed and blindfolded solves have their own times and personal
+                    bests. FTO is the Face Turning Octahedron.
+                </p>
+            </section>
 
             <div className="commands-grid">
                 {commands.map((cmd, index) => (

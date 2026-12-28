@@ -7,9 +7,17 @@ import ImageIcon from './icons/ImageIcon';
 import LeaderboardIcon from './icons/LeaderboardIcon';
 import TimerIcon from './icons/TimerIcon';
 import CommunityIcon from './icons/CommunityIcon';
+import LightbulbIcon from './icons/LightbulbIcon';
 import ArrowLeft from './icons/ArrowLeft';
 import ArrowRight from './icons/ArrowRight';
-import { ScrambleReply, TimeReply, StopwatchReply, LeaderboardReply } from './DiscordReplies';
+import {
+  ScrambleReply,
+  TimeReply,
+  StopwatchReply,
+  LeaderboardReply,
+  SolutionReply,
+  TrainReply,
+} from './DiscordReplies';
 
 // Static imports
 import rubikImg from '../../public/images/rubik.webp';
@@ -51,6 +59,20 @@ const FeatureCube = () => {
       desc: "Keep track of your improvement throughout with unlimited entry.",
       reply: <TimeReply />,
       icon: <TimerIcon width={24} height={24} />,
+      type: "standard"
+    },
+    {
+      title: "Solver & Checker",
+      desc: "Get a solution for a scramble, or check whether your own works.",
+      reply: <SolutionReply />,
+      icon: <LightbulbIcon width={24} height={24} />,
+      type: "standard"
+    },
+    {
+      title: "Algorithm Trainer",
+      desc: "Practice PLL, OLL and F2L cases with scrambles that lead to them.",
+      reply: <TrainReply />,
+      icon: <ScrambleIcon width={24} height={24} />,
       type: "standard"
     },
     {

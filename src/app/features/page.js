@@ -4,7 +4,7 @@ import "../../styles/Features.css"; // Keep general layout styles
 
 export const metadata = {
     title: "Features",
-    description: "Explore all Cube Crafter features: WCA scrambles, image generation, advanced timer, daily competitions, and solve tracking.",
+    description: "Explore all Cube Crafter features: WCA scrambles, image generation, advanced timer, daily competitions, solve tracking, scramble solver, and algorithm trainer.",
 };
 
 const Features = () => {

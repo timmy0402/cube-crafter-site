@@ -3,7 +3,7 @@ import "../../styles/Commands.css";
 
 export const metadata = {
     title: "Commands",
-    description: "Complete Cube Crafter command reference: /scramble, /stopwatch, /time, /daily, /oll, /pll, and more Discord bot commands.",
+    description: "Complete Cube Crafter command reference: /scramble, /stopwatch, /time, /solve, /check, /train, /daily, and more Discord bot commands.",
 };
 
 // The puzzles the bot supports, in the order its commands offer them. Mirrors infos
@@ -26,6 +26,16 @@ const commands = [
         name: "/sessions",
         description: "Generates multiple scrambles of the same cube, 2x2 to 7x7. Up to 10 at a time, fewer for 5x5 and bigger.",
         usage: "/sessions puzzle: 3x3 count: 10"
+    },
+    {
+        name: "/solve",
+        description: "Finds a solution for a 2x2, 3x3, Pyraminx or Skewb scramble. A computer finds it, so it isn't a human method. Only you see the answer.",
+        usage: "/solve puzzle: 3x3 scramble: R U2 F'"
+    },
+    {
+        name: "/check",
+        description: "Tells you whether your solution solves a scramble, for every puzzle. Only you see the answer.",
+        usage: "/check puzzle: 3x3 scramble: R U2 F' solution: F U2 R'"
     },
     {
         name: "/stopwatch",
@@ -56,6 +66,11 @@ const commands = [
         name: "/pll",
         description: "View PLL (Permutation of the Last Layer) algorithms with visual guides. Supports filtering by group.",
         usage: "/pll arg: Edges Only"
+    },
+    {
+        name: "/train",
+        description: "Practice PLL, OLL or F2L cases with 3x3 scrambles that lead to them. Name a case, or leave it out for random ones. A button shows the algorithm.",
+        usage: "/train set: PLL case: T"
     },
     {
         name: "/personal_bests",
@@ -105,9 +120,10 @@ const Commands = () => {
                     ))}
                 </ul>
                 <p className="commands-puzzles-note">
-                    /scramble, /stopwatch, /time and /personal_bests work with all of them, and /sessions
-                    with 2x2 to 7x7. One-handed and blindfolded solves have their own times and personal
-                    bests. FTO is the Face Turning Octahedron.
+                    /scramble, /stopwatch, /time, /personal_bests and /check work with all of them,
+                    /sessions with 2x2 to 7x7, and /solve with 2x2, 3x3, Pyraminx and Skewb. One-handed
+                    and blindfolded solves have their own times and personal bests. FTO is the Face
+                    Turning Octahedron.
                 </p>
             </section>
 

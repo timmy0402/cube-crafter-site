@@ -4,22 +4,47 @@ import "../styles/DiscordReplies.css";
 
 // Sample bot replies, drawn in HTML so they stay sharp and follow the theme.
 // The titles, wording, accent colors and buttons copy the bot's own code
-// (app/endpoints/embed and app/endpoints/component/timer.go in
+// (app/endpoints/embed, and timer.go and train.go in app/endpoints/component, in
 // cube-crafter-golang). Update them here when they change there.
 
 const SAMPLE_USER = "S1lightly";
 
+// Where each face goes in the picture of a cube.
+const NET = [
+    { face: "U", col: 1, row: 0 },
+    { face: "L", col: 0, row: 1 },
+    { face: "F", col: 1, row: 1 },
+    { face: "R", col: 2, row: 1 },
+    { face: "B", col: 3, row: 1 },
+    { face: "D", col: 1, row: 2 },
+];
+
 // The cube after SCRAMBLE, one letter per sticker, each face read left to right
 // and top to bottom. Change the two together, or the picture will be wrong.
 const SCRAMBLE = "B2 U2 F2 D L2 F2 R2 U2 R2 L D' B2 D B L' F' R' U F";
-const SCRAMBLED_FACES = [
-    { face: "U", col: 1, row: 0, stickers: "ryyrwrowb" },
-    { face: "L", col: 0, row: 1, stickers: "gbgrooogr" },
-    { face: "F", col: 1, row: 1, stickers: "wgwygybwg" },
-    { face: "R", col: 2, row: 1, stickers: "rworrbryo" },
-    { face: "B", col: 3, row: 1, stickers: "bbwwbggbw" },
-    { face: "D", col: 1, row: 2, stickers: "yoyoygboy" },
-];
+const SCRAMBLED_CUBE = {
+    U: "ryyrwrowb",
+    L: "gbgrooogr",
+    F: "wgwygybwg",
+    R: "rworrbryo",
+    B: "bbwwbggbw",
+    D: "yoyoygboy",
+};
+// Solves SCRAMBLE: change it with the scramble. It comes from the API's
+// /solution, and its /check can tell whether another one is right.
+const SOLUTION = "R U' F' B2 R2 B D' L B L' R2 F2 D B2 U' R2 U L2 D' F2 L2";
+
+// A /train scramble that leads to the T perm, and the cube after it. Change these
+// together too.
+const TRAIN_SCRAMBLE = "B' R2 F2 B2 L2 B' L2 D' L2 D F2 B2 R2 D' R2 D B2 U";
+const TRAIN_CUBE = {
+    U: "wwwwwwwww",
+    L: "roroooooo",
+    F: "bbogggggg",
+    R: "grbrrrrrr",
+    B: "oggbbbbbb",
+    D: "yyyyyyyyy",
+};
 
 // Newest first, as /time lists them.
 const SOLVES = [
@@ -63,11 +88,15 @@ const TIMER_REVIEW = [
     { label: "DNF", style: "danger" },
     { label: "Delete", style: "danger" },
 ];
+const TRAIN_BUTTONS = [
+    { label: "Show algorithm", style: "secondary" },
+    { label: "Next", style: "primary" },
+];
 
 // Reply is one message from the bot. It is a picture of a reply, not a working
 // one: screen readers get label, and the buttons are plain text, so nothing in
-// it can be focused.
-const Reply = ({ command, label, color, title, buttons, children }) => (
+// it can be focused. isPrivate is for replies only the user of the command sees.
+const Reply = ({ command, label, color, title, footer, buttons, isPrivate, children }) => (
     <div className="dr-reply" role="img" aria-label={label}>
         <Image
             className="dr-avatar"
@@ -86,6 +115,7 @@ const Reply = ({ command, label, color, title, buttons, children }) => (
             <div className="dr-embed" data-color={color}>
                 <div className="dr-title">{title}</div>
                 {children}
+                {footer && <div className="dr-footer">{footer}</div>}
             </div>
             {buttons && (
                 <div className="dr-buttons">
@@ -96,6 +126,7 @@ const Reply = ({ command, label, color, title, buttons, children }) => (
                     ))}
                 </div>
             )}
+            {isPrivate && <div className="dr-private">Only you can see this</div>}
         </div>
     </div>
 );
@@ -107,12 +138,12 @@ const Field = ({ name, children }) => (
     </div>
 );
 
-const CubeNet = () => (
+const CubeNet = ({ cube }) => (
     <svg className="dr-net" viewBox="0 0 129 97" aria-hidden="true">
-        {SCRAMBLED_FACES.map(({ face, col, row, stickers }) => (
+        {NET.map(({ face, col, row }) => (
             <g key={face} transform={`translate(${col * 32.5 + 0.25} ${row * 32.5 + 0.5})`}>
                 <rect className="dr-net-frame" width="31" height="31" rx="1.5" />
-                {[...stickers].map((c, i) => (
+                {[...cube[face]].map((c, i) => (
                     <rect
                         key={i}
                         className="dr-net-sticker"
@@ -138,7 +169,41 @@ export const ScrambleReply = () => (
         buttons={TIMER_READY}
     >
         <div className="dr-text">{SCRAMBLE}</div>
-        <CubeNet />
+        <CubeNet cube={SCRAMBLED_CUBE} />
+    </Reply>
+);
+
+export const SolutionReply = () => (
+    <Reply
+        command="/solve"
+        label="Example reply to /solve: a 3x3 scramble and the moves that solve it. Only the person who used the command sees it."
+        color="azure"
+        title="Your 3x3 Solution"
+        footer="Found by a computer, not a human method."
+        isPrivate
+    >
+        <div className="dr-text">
+            <strong>Scramble</strong>
+            <div>{SCRAMBLE}</div>
+        </div>
+        <div className="dr-text">
+            <strong>Solution</strong> ({SOLUTION.split(" ").length} moves)
+            <div>{SOLUTION}</div>
+        </div>
+    </Reply>
+);
+
+export const TrainReply = () => (
+    <Reply
+        command="/train"
+        label="Example reply to /train: a 3x3 scramble that leads to the T perm, a picture of the scrambled cube, and Show algorithm and Next buttons."
+        color="green"
+        title="Your PLL T Scramble"
+        footer="Don't turn the cube over after scrambling: the case is on top."
+        buttons={TRAIN_BUTTONS}
+    >
+        <div className="dr-text">{TRAIN_SCRAMBLE}</div>
+        <CubeNet cube={TRAIN_CUBE} />
     </Reply>
 );
 

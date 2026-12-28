@@ -70,6 +70,7 @@
 /* The bot's embed colors (app/endpoints/embed/embed.go). */
 .dr-embed[data-color='azure'] { --discord-accent: #0099ff; }
 .dr-embed[data-color='blue'] { --discord-accent: #3498db; }
+.dr-embed[data-color='green'] { --discord-accent: #2ecc71; }
 .dr-embed[data-color='orange'] { --discord-accent: #e67e22; }
 
 .dr-title {
@@ -79,6 +80,10 @@
 
 .dr-text {
     overflow-wrap: anywhere;
+}
+
+.dr-footer {
+    font-size: 0.75rem;
 }
 
 .dr-fields {
@@ -130,9 +135,16 @@
     font-weight: 500;
 }
 
+.dr-button[data-style='primary'] { background: var(--discord-blurple); }
 .dr-button[data-style='success'] { background: var(--discord-success); }
 .dr-button[data-style='secondary'] { background: var(--discord-secondary); }
 .dr-button[data-style='danger'] { background: var(--discord-danger); }
+
+.dr-private {
+    margin-top: 6px;
+    font-size: 0.75rem;
+    color: var(--discord-muted);
+}
 
 @media (max-width: 480px) {
     .dr-reply {

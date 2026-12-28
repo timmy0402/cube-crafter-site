@@ -5,6 +5,8 @@ import {
     TimeReply,
     StopwatchReply,
     LeaderboardReply,
+    SolutionReply,
+    TrainReply,
 } from "./DiscordReplies";
 import "../styles/FeaturesGrid.css";
 
@@ -67,6 +69,20 @@ const ROW_FEATURES = [
         title: "Daily competitions",
         desc: "A server-wide daily scramble. Everyone solves the same cube, climbs the same leaderboard. Compete with your community without leaving the chat.",
         reply: <LeaderboardReply />,
+    },
+    {
+        id: "solve",
+        tag: "/solve · /check",
+        title: "Solve it, or check it",
+        desc: "Stuck on a scramble? Get a computer's solution for a 2×2, 3×3, Pyraminx or Skewb. Or type in your own solution and find out whether it works, on every puzzle. Only you see the answer.",
+        reply: <SolutionReply />,
+    },
+    {
+        id: "train",
+        tag: "/train",
+        title: "Algorithm trainer",
+        desc: "Practice all 21 PLL, 57 OLL and 41 F2L cases with scrambles that lead right to them. Pick one case to drill, or get random ones to work on recognition. The algorithm is one button away.",
+        reply: <TrainReply />,
     },
 ];
 
